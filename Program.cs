@@ -42,6 +42,8 @@ namespace Rocket_game
                 {
                     matrix[0, i] = ures;
                 }
+                //int index = r.Next(1, matrix.GetLength(1) - 1);
+                //matrix[0, index] = ufo;
             }
         }
         static void FeltoltHajo()
@@ -199,10 +201,6 @@ namespace Rocket_game
                 }
             }
         }
-
-
-
-
         static bool Lent()
         {
             bool vege = false;
@@ -218,6 +216,7 @@ namespace Rocket_game
         }
         static void Main(string[] args)
         {
+            Console.ForegroundColor = ConsoleColor.Green;
             long utolsoGyorsEsemeny = 0;
             long utolsoLassuEsemeny = 0;
             long vegejatekvaras = 0;
@@ -237,7 +236,7 @@ namespace Rocket_game
                     Hajo();
 
                 }
-                
+
                 Kiir();
                 HajoKiir();
                 Console.SetCursorPosition(0, 0);
@@ -257,15 +256,22 @@ namespace Rocket_game
                 {
                     jatekVege = true;
                     Console.Clear();
+                    Console.ForegroundColor = ConsoleColor.White;
                     Console.WriteLine("Game Over!");
                     Console.WriteLine($"Pontszám: {pontszam}");
-                    int vegeszo;
-                    do
-                    {
-                        vegeszo = Convert.ToInt32(Console.ReadLine());
-
-                    } while (vegeszo != 0);
-
+                    Console.CursorVisible = false;
+                    Console.ReadKey();
+                }
+                if (pontszam >= 10000)
+                {
+                    jatekVege = true;
+                    Console.Clear();
+                    Console.ForegroundColor = ConsoleColor.White;
+                    Console.WriteLine("Gratulálok! Nyertél!");
+                    Console.WriteLine($"Pontszám: {pontszam}");
+                    Console.CursorVisible = false;
+                    Console.SetCursorPosition(0, 0);
+                    Console.ReadKey();
                 }
                 if (pontszam >= 1000)
                 {
