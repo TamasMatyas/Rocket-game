@@ -42,8 +42,6 @@ namespace Rocket_game
                 {
                     matrix[0, i] = ures;
                 }
-                //int index = r.Next(1, matrix.GetLength(1) - 1);
-                //matrix[0, index] = ufo;
             }
         }
         static void FeltoltHajo()
@@ -261,34 +259,6 @@ namespace Rocket_game
                     jatekVege = true;
                     nyertes = true;
                 }
-
-                ////if (pontszam >= 10000)
-                ////{
-                ////    jatekVege = true;
-                ////    Console.Clear();
-                ////    Console.ForegroundColor = ConsoleColor.White;
-                ////    Console.WriteLine("Gratulálok! Nyertél!");
-                ////    Console.WriteLine($"Pontszám: {pontszam}");
-                ////    Console.CursorVisible = false;
-                ////    Console.SetCursorPosition(0, 0);
-                ////    Console.ReadKey();
-                ////}
-                ////if (pontszam >= 1000)
-                ////{
-                ////    jatekVege = true;
-                ////    Console.Clear();
-                ////    Console.WriteLine("Gratulálunk nyertél");
-                ////    Console.WriteLine($"Pontszám: {pontszam}");
-
-                ////    int vegeszo;
-                ////    do
-                ////    {
-                ////        vegeszo = Convert.ToInt32(Console.ReadLine());
-
-
-                ////    } while (vegeszo != 0);
-                ////}        
-
             }
 
             if (nyertes == true)
