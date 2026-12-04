@@ -108,21 +108,7 @@ namespace Rocket_game
                         }
                         break;
                     }
-                case 'A':
-                    {
-                        for (int i = 0; i < rocket.Length; i++)
-                        {
-                            if (rocket[i] == raketa)
-                            {
-                                if (i != 0)
-                                {
-                                    rocket[i] = uresHajo;
-                                    rocket[i - 1] = raketa;
-                                }
-                            }
-                        }
-                        break;
-                    }
+
                 case 'd':
                     {
                         for (int i = 0; i < rocket.Length - 1; i++)
@@ -139,22 +125,7 @@ namespace Rocket_game
                         }
                         break;
                     }
-                case 'D':
-                    {
-                        for (int i = 0; i < rocket.Length - 1; i++)
-                        {
-                            if (rocket[i] == raketa)
-                            {
-                                if (i != rocket.Length - 1)
-                                {
-                                    rocket[i] = uresHajo;
-                                    rocket[i + 1] = raketa;
-                                    i = rocket.Length - 1;
-                                }
-                            }
-                        }
-                        break;
-                    }
+
                 case ' ':
                     {
                         Loves();
