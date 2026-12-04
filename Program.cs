@@ -283,10 +283,10 @@ namespace Rocket_game
                     do
                     {
                         vegeszo = Convert.ToInt32(Console.ReadLine());
-                        
+
                     } while (vegeszo != 0);
-                        
-                
+
+                }
             }
         }
 
