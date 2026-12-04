@@ -88,6 +88,7 @@ namespace Rocket_game
                 Console.Write(item, 3);
             }
             Console.WriteLine();
+            Console.WriteLine($"Jelenlegi pontszám {pontszam}");
         }
         static void Hajo()
         {
@@ -211,21 +212,19 @@ namespace Rocket_game
                     vege = true;
                 }
             }
-            
+
             return vege;
         }
         static void Main(string[] args)
         {
-            Console.ForegroundColor = ConsoleColor.Green;
+            Console.ForegroundColor = ConsoleColor.White;
             long utolsoGyorsEsemeny = 0;
             long utolsoLassuEsemeny = 0;
-            long vegejatekvaras = 0;
-            long vegeido = 0;
-            
+            bool vesztes = false;
+            bool nyertes = false;
 
-            const int gyorsKozMs = 100;
-            const int lassuKozMs = 1800;
-            const int varas = 3000;
+            const int gyorsKozMs = 50;
+            const int lassuKozMs = 1700;
             Feltolt();
             FeltoltHajo();
             Console.CursorVisible = false;
@@ -252,45 +251,81 @@ namespace Rocket_game
                     UFoSorPlus();
                     utolsoLassuEsemeny = most;
                 }
-                if (Lent() || most - utolsoLassuEsemeny >= lassuKozMs )
+                if (Lent())
                 {
                     jatekVege = true;
-                    Console.Clear();
-                    Console.ForegroundColor = ConsoleColor.White;
-                    Console.WriteLine("Game Over!");
-                    Console.WriteLine($"Pontszám: {pontszam}");
-                    Console.CursorVisible = false;
-                    Console.ReadKey();
+                    vesztes = true;
                 }
                 if (pontszam >= 10000)
                 {
                     jatekVege = true;
-                    Console.Clear();
-                    Console.ForegroundColor = ConsoleColor.White;
-                    Console.WriteLine("Gratulálok! Nyertél!");
-                    Console.WriteLine($"Pontszám: {pontszam}");
-                    Console.CursorVisible = false;
-                    Console.SetCursorPosition(0, 0);
-                    Console.ReadKey();
+                    nyertes = true;
                 }
-                if (pontszam >= 1000)
+
+                ////if (pontszam >= 10000)
+                ////{
+                ////    jatekVege = true;
+                ////    Console.Clear();
+                ////    Console.ForegroundColor = ConsoleColor.White;
+                ////    Console.WriteLine("Gratulálok! Nyertél!");
+                ////    Console.WriteLine($"Pontszám: {pontszam}");
+                ////    Console.CursorVisible = false;
+                ////    Console.SetCursorPosition(0, 0);
+                ////    Console.ReadKey();
+                ////}
+                ////if (pontszam >= 1000)
+                ////{
+                ////    jatekVege = true;
+                ////    Console.Clear();
+                ////    Console.WriteLine("Gratulálunk nyertél");
+                ////    Console.WriteLine($"Pontszám: {pontszam}");
+
+                ////    int vegeszo;
+                ////    do
+                ////    {
+                ////        vegeszo = Convert.ToInt32(Console.ReadLine());
+
+
+                ////    } while (vegeszo != 0);
+                ////}        
+
+            }
+
+            if (nyertes == true)
+            {
+                Console.Clear();
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("Gratulálunk nyertél");
+                Console.WriteLine($"Pontszám: {pontszam}");
+                string vegeSzo = "";
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+                Console.WriteLine("A kilépéshez írja be az 'exit' szót");
+                Console.Write("Ide írja a kódot: ");
+                Console.CursorVisible = true;
+                do
                 {
-                    jatekVege = true;
-                    Console.Clear();
-                    Console.WriteLine("Gratulálunk nyerték");
-                    Console.WriteLine($"Pontszám: {pontszam}");
-                    int vegeszo;
-                    do
-                    {
-                        vegeszo = Convert.ToInt32(Console.ReadLine());
+                    vegeSzo = Console.ReadLine();
+                } while (vegeSzo != "exit");
+            }
+            else if (vesztes == true)
+            {
+                Console.Clear();
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Sajnáljuk, vesztettél");
+                Console.WriteLine($"Pontszám: {pontszam}");
+                string vegeSzov = "";
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+                Console.WriteLine("A kilépéshez írja be az 'exit' szót");
+                Console.Write("Ide írja a kódot: ");
+                Console.CursorVisible = true;
+                do
+                {
+                    vegeSzov = Console.ReadLine();
+                } while (vegeSzov != "exit");
 
-                    } while (vegeszo != 0);
-
-                }
             }
         }
-
-
     }
 }
- 
